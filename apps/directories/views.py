@@ -6,8 +6,8 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from .forms import CategoryForm, SubcategoryForm, TypeForm
-from .models import Category, Subcategory, Type
+from .forms import CategoryForm, SubcategoryForm, TypeForm, StatusForm
+from .models import Category, Subcategory, Type, Status
 
 
 class ProtectedDeleteMixin:
@@ -29,6 +29,43 @@ class ProtectedDeleteMixin:
                 self.protected_message.format(object=self.object),
             )
             return redirect(self.success_url)
+
+
+class StatusListView(ListView):
+    model = Status
+    template_name = "directories/status_list.html"
+    context_object_name = "statuses"
+    paginate_by = 20
+
+
+class StatusCreateView(SuccessMessageMixin, CreateView):
+    model = Status
+    form_class = StatusForm
+    template_name = "directories/directory_form.html"
+    success_url = reverse_lazy("directories:status_list")
+    success_message = "Статус «%(name)s» создан."
+    extra_context = {
+        "title": "Новый статус",
+        "back_url": "directories:status_list"}
+
+
+class StatusUpdateView(SuccessMessageMixin, UpdateView):
+    model = Status
+    form_class = StatusForm
+    template_name = "directories/directory_form.html"
+    success_url = reverse_lazy("directories:status_list")
+    success_message = "Статус «%(name)s» обновлён."
+    extra_context = {
+        "title": "Редактирование статуса",
+        "back_url": "directories:status_list"
+    }
+
+
+class StatusDeleteView(ProtectedDeleteMixin, DeleteView):
+    model = Status
+    template_name = "directories/directory_confirm_delete.html"
+    success_url = reverse_lazy("directories:status_list")
+    extra_context = {"back_url": "directories:status_list"}
 
 
 class TypeListView(ListView):

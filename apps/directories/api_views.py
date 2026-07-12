@@ -1,11 +1,18 @@
 from rest_framework.viewsets import ModelViewSet
 
-from .models import Category, Subcategory, Type
+from .models import Category, Subcategory, Type, Status
 from .serializers import (
     CategorySerializer,
     SubcategorySerializer,
     TypeSerializer,
+    StatusSerializer,
 )
+
+
+class StatusViewSet(ModelViewSet):
+    """API для статусов операций."""
+    queryset = Status.objects.order_by("name")
+    serializer_class = StatusSerializer
 
 
 class TypeViewSet(ModelViewSet):

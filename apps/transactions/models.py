@@ -1,30 +1,26 @@
 from decimal import Decimal
+from datetime import date
 
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
 
 from apps.common.mixins import TimeStampedModel
-from apps.directories.models import Category, Subcategory, Type
+from apps.directories.models import Category, Subcategory, Type, Status
 
 
 class Transaction(TimeStampedModel):
     """Операция движения денежных средств"""
 
-    class Status(models.TextChoices):
-        """Статус операции"""
-
-        BUSINESS = "business", "Бизнес"
-        PERSONAL = "personal", "Личное"
-        TAX = "tax", "Налог"
-
     date = models.DateField(
         verbose_name="Дата операции",
+        default=date.today,
     )
-    status = models.CharField(
+    status = models.ForeignKey(
+        Status,
         verbose_name="Статус",
-        max_length=20,
-        choices=Status.choices,
+        related_name="transactions",
+        on_delete=models.PROTECT,
     )
     type = models.ForeignKey(
         Type,
@@ -64,9 +60,6 @@ class Transaction(TimeStampedModel):
             models.Index(fields=["status"]),
             models.Index(fields=["type", "category", "subcategory"]),
         ]
-
-    def __str__(self) -> str:
-        return f"{self.date} | {self.get_status_display()} | {self.amount}"
 
     def clean(self):
         """

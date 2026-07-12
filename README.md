@@ -63,7 +63,13 @@ dds_project/
 - Бизнес-валидация выполняется на уровне модели и используется как HTML-формами, так и REST API.
 
 ---
+## Требования
 
+Для запуска проекта необходимы:
+
+- Docker
+- Docker Compose
+---
 ## Запуск через Docker
 
 ### 1. Клонировать репозиторий
@@ -81,20 +87,16 @@ cd dds_project
 ```
 .env.example
 ```
-Для генерации безопасного `DJANGO_SECRET_KEY` можно выполнить:
-
-```bash
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-```
 
 ### 3. Запуск проекта
 
 Выполнить:
 
 ```bash
-docker compose up --build
+docker compose up --build -d
+# Создание суперпользователя 
+docker compose exec web python manage.py createsuperuser
 ```
-
 После запуска приложение будет доступно по адресу:
 
 ```

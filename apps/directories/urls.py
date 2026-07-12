@@ -9,6 +9,16 @@ from . import views
 app_name = "directories"
 
 urlpatterns = [
+    # Status
+    path("statuses/",
+         views.StatusListView.as_view(), name="status_list"),
+    path("statuses/create/",
+         views.StatusCreateView.as_view(), name="status_create"),
+    path("statuses/<int:pk>/edit/",
+         views.StatusUpdateView.as_view(), name="status_update"),
+    path("statuses/<int:pk>/delete/",
+         views.StatusDeleteView.as_view(), name="status_delete"),
+
     # Type
     path("types/",
          views.TypeListView.as_view(), name="type_list"),

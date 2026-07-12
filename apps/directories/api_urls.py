@@ -4,11 +4,18 @@ from .api_views import (
     CategoryViewSet,
     SubcategoryViewSet,
     TypeViewSet,
+    StatusViewSet,
 )
 
 app_name = "directories_api"
 
 router = DefaultRouter()
+
+router.register(
+    "statuses",
+    StatusViewSet,
+    basename="statuses",
+)
 
 router.register(
     "types",

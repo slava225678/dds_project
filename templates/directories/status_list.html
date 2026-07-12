@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Статусы{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Статусы</h1>
+    <a href="{% url 'directories:status_create' %}" class="btn btn-primary">Добавить статус</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th class="text-end">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for status in statuses %}
+        <tr>
+            <td>{{ status.name }}</td>
+            <td class="text-end">
+                <a href="{% url 'directories:status_update' status.pk %}" class="btn btn-sm btn-outline-secondary">Изменить</a>
+                <a href="{% url 'directories:status_delete' status.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="text-muted">Статусы ещё не созданы.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% include "includes/pagination.html" %}
+{% endblock %}

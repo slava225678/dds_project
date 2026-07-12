@@ -3,6 +3,26 @@ from django.db import models
 from apps.common.mixins import TimeStampedModel
 
 
+class Status(TimeStampedModel):
+    """
+    Статус операции ДДС (например: Бизнес, Личное, Налог).
+    Верхний уровень иерархии Status -> Type -> Category -> Subcategory."""
+
+    name = models.CharField(
+        verbose_name="Название",
+        max_length=100,
+        unique=True,
+    )
+
+    class Meta:
+        verbose_name = "Статус"
+        verbose_name_plural = "Статусы"
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class Type(TimeStampedModel):
     """
     Тип операции ДДС (например: Пополнение, Списание).

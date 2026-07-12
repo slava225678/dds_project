@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Subcategory, Type
+from .models import Category, Subcategory, Type, Status
 
 
 class CategoryInline(admin.TabularInline):
@@ -18,6 +18,12 @@ class SubcategoryInline(admin.TabularInline):
     model = Subcategory
     extra = 0
     show_change_link = True
+
+
+@admin.register(Status)
+class StatusAdmin(admin.ModelAdmin):
+    list_display = ("name", "created_at")
+    search_fields = ("name",)
 
 
 @admin.register(Type)

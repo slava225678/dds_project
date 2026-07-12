@@ -2,7 +2,13 @@ from django import forms
 
 from apps.common.forms import BootstrapFormMixin
 
-from .models import Category, Subcategory, Type
+from .models import Category, Subcategory, Type, Status
+
+
+class StatusForm(BootstrapFormMixin, forms.ModelForm):
+    class Meta:
+        model = Status
+        fields = ["name"]
 
 
 class TypeForm(BootstrapFormMixin, forms.ModelForm):
