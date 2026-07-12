@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{{ title }}</h1>
+
+<form
+    method="post"
+    novalidate
+    class="col-md-6"
+    id="transaction-form"
+    data-category-url="{% url 'directories:ajax_categories' %}"
+    data-subcategory-url="{% url 'directories:ajax_subcategories' %}"
+>
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+                <div class="form-text">
+                    {{ field.help_text }}
+                </div>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <div class="text-danger small">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <button class="btn btn-primary">
+        Сохранить
+    </button>
+
+    <a
+        href="{% url 'transactions:transaction_list' %}"
+        class="btn btn-outline-secondary"
+    >
+        Отмена
+    </a>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/transaction_form.js' %}"></script>
+{% endblock %}

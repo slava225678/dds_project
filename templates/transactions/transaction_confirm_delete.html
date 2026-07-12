@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление операции{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Удалить операцию «{{ object }}»?</h1>
+
+<p class="text-muted">Это действие необратимо.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'transactions:transaction_list' %}" class="btn btn-outline-secondary">Отмена</a>
+</form>
+{% endblock %}
