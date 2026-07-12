@@ -69,7 +69,7 @@ dds_project/
 ### 1. Клонировать репозиторий
 
 ```bash
-git clone <repo_url>
+git clone https://github.com/slava225678/dds_project.git
 
 cd dds_project
 ```
