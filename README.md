@@ -77,6 +77,7 @@ dds_project/
 ```bash
 git clone https://github.com/slava225678/dds_project.git
 
+# Нырнуть в него
 cd dds_project
 ```
 
